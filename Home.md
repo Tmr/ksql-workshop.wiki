@@ -1,4 +1,15 @@
-Kafka/ksqlDB Workshop 
+# Kafka/ksqlDB Workshop 
+
+## Подготовка
+- Клонируйте репозиторий с Docker Compose, в котором объявлен Kafka брокер (без ZooKeeper: на KRaft), ksqlDB, Confluent Control Center, ksqldb-cli.
+- Запустите Docker Compose
+
+```bash
+git clone https://github.com/Tmr/ksql-workshop
+cd ksql-workshop
+docker compose up -d
+```
+## Далее
 
 - [Примеры KSQL Stateful processing](https://github.com/Tmr/ksql-workshop/wiki/%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B-KSQL-Stateful-processing)
 
