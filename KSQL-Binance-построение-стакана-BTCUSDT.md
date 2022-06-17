@@ -1,7 +1,7 @@
 # KSQL Binance построение стакана BTCUSDT
 ## Описание [Binance Spot Websocket API](https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md) 
 Формат сообщения
-```json
+```javascript
 {
   "e": "depthUpdate", // Event type
   "E": 123456789,     // Event time
