@@ -68,12 +68,7 @@ insert into s3 (k, v) values ('b', 4);
 insert into s3 (k, v) values ('a', 1);
 select * from t3;
 
--- Удаление не работает
---CREATE STREAM s3_deleted (k varchar key, dummy int) 
---  WITH (kafka_topic='T3', value_format='KAFKA');
-
---INSERT INTO s3_deleted (k, dummy) VALUES ('a', null); 
-
+-- Очистка
 drop stream if exists s3_deleted;
 drop table if exists t3 delete topic;
 drop stream if exists s3 delete topic;
