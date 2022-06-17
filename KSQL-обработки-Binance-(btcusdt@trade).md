@@ -226,7 +226,7 @@ FROM trades_agg_changes_t a LEFT JOIN clients_t c ON a.c_id = c.client_id
 Собрать список изменений цен за последние 5  мин в поле, как массив.
 
 Визуализация запроса:
-`(` - to expand,  `Shift-F` - histogram
+`(` - to expand,  `Shift-F` - histogram, `Shift-I` - descriptive stat
 ```bash
 export KSQL_Q="SELECT * FROM trades_agg_t;"
 curl --http1.1 \
