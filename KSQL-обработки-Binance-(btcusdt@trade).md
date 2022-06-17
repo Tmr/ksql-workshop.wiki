@@ -240,8 +240,27 @@ curl --http1.1 \
 
 
 
-
 Удаление топика
 ```bash
 docker compose exec -it broker /usr/bin/kafka-topics --bootstrap-server broker:29092 --delete --topic binance_source
+```
+#### PS
+Поток для Binance UI
+```sql
+CREATE OR REPLACE TABLE trades_all_agg_t WITH (value_format='json')
+AS
+SELECT --SUM(Quantity) * SUM(Price)  as Total_Amount_Spent,
+       --SUM(Quantity) as Total_Quantity,
+       symbol,
+       AVG(Price) as Average_Price,
+       --AVG(Quantity) as Average_Quantity,
+       MIN(Price) as Min_Price,
+       MAX(Price) as Max_Price,
+       LATEST_BY_OFFSET(Price) as Last_Price,
+       WINDOWSTART as start_t, 
+       WINDOWEND as end_t
+  FROM trades_s
+  WINDOW HOPPING (SIZE 1 MINUTES, ADVANCE BY 1 SECONDS, RETENTION 5 MINUTES)
+  GROUP BY symbol
+  EMIT FINAL;
 ```
