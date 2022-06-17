@@ -1,4 +1,14 @@
-Описание [Binance Spot Websocket API](https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md) 
+## Подготовка
+- Клонируйте репозиторий с Docker Compose, в котором объявлен Kafka брокер (без ZooKeeper: на KRaft), ksqlDB, Confluent Control Center, ksqldb-cli.
+- Запустите Docker Compose
+
+```bash
+git clone https://github.com/Tmr/ksql-workshop
+cd ksql-workshop
+docker compose up -d
+```
+
+## Описание [Binance Spot Websocket API](https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md) 
 Формат сообщения
 ```json
 {
@@ -16,7 +26,8 @@
 }
 ```
 
-Удалить объекты, если нужно начать с начала
+## Очистка, если нужно начать сначала
+Удалить объекты
 ```sql
 DROP TABLE IF EXISTS trades_agg_last_t DELETE TOPIC;
 DROP STREAM IF EXISTS trades_agg_changes_t;
@@ -28,6 +39,7 @@ DROP TABLE IF EXISTS clients_t DELETE TOPIC;
 DROP TABLE IF EXISTS clients_raw_t DELETE TOPIC;
 ```
 
+## Шаги
 Посмотреть настройки
 ```sql
 SHOW PROPERTIES;
@@ -188,7 +200,6 @@ SELECT Client_ID,
   GROUP BY Client_ID
   EMIT FINAL;
 ```
-
 
 Если нужно иметь возможность запрашивать (Pull) данные последних значений окна, с агрегатами, то можно сделать следующие шаги:
 Превратим таблицу агрегатов с сключем (client_id, windowstart, windowend) в поток изменений для таблицы с ключем client_id, которую сделаем следующим шагом
