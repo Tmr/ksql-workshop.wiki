@@ -1,13 +1,3 @@
-## Подготовка
-- Клонируйте репозиторий с Docker Compose, в котором объявлен Kafka брокер (без ZooKeeper: на KRaft), ksqlDB, Confluent Control Center, ksqldb-cli.
-- Запустите Docker Compose
-
-```bash
-git clone https://github.com/Tmr/ksql-workshop
-cd ksql-workshop
-docker compose up -d
-```
-
 ## Описание [Binance Spot Websocket API](https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md) 
 Формат сообщения
 ```json
