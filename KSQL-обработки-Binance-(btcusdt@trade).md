@@ -246,7 +246,7 @@ curl --http1.1 \
 | vd -f json 
 ```
 
-[[KSQL  Binance построение стакана]]
+[[KSQL Binance построение стакана BTCUSDT]]
 
 
 
