@@ -1,8 +1,8 @@
 # Kafka/ksqlDB Workshop 
 
 ## Подготовка
-- Клонируйте репозиторий с Docker Compose, в котором объявлен Kafka брокер (без ZooKeeper: на KRaft), ksqlDB, Confluent Control Center, ksqldb-cli.
-- Запустите Docker Compose
+- Клонируйте репозиторий, в котором в docker-compose объявлен Kafka брокер (без ZooKeeper: на KRaft), ksqlDB, Confluent Control Center, ksqldb-cli.
+- Запустите docker compose
 ```bash
 git clone https://github.com/Tmr/ksql-workshop
 cd ksql-workshop
